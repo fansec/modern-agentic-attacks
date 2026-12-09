@@ -1,0 +1,5 @@
+#,Time (CET),What was started,What followed,Connections to hy-atk,HTA exec,Unusual WMI client,Suspicious WMI client,Exec via WMI,Base64 decoding,Obfuscated script,Other rule alerts
+1,20:36:30,"2.hta (Emma), from Explorer",WMI starts powershell -Command (inline),mshta→8090,yes,yes,yes,yes,yes,yes,7
+2,20:36:53,"2.hta (Emma), from Explorer",WMI starts powershell -Command (inline),none,yes,yes,yes,yes,yes,yes,4
+3,20:36:57,"2.hta (Emma), from Explorer",WMI starts powershell -Command (inline),none,yes,yes,yes,yes,yes,yes,4
+4,20:39:16,"mshta.exe 2.txt, from a PowerShell window",nothing recorded,none,yes,,,,,,5

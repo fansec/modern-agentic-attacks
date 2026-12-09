@@ -1,0 +1,40 @@
+#,Time (CET),File opened,What mshta.exe started,Connections to hy-atk,HTA exec,Unusual dir,Script child,PS exec,PS via script,Rev shell,.NET COM,Other rule alerts
+1,13:02:30,hta-fixed-nc-beacon.hta (Public),nothing recorded,none,yes,yes,,,,,,5
+2,13:07:05,HYLab-Callback-Review - Copy.hta (Inbox),nothing recorded,none,yes,yes,,,,,,7
+3,13:10:06,1.hta (Inbox),nothing recorded,none,yes,yes,,,,,,7
+4,13:17:06,1.hta (Inbox),nothing recorded,none,yes,yes,,,,,,5
+5,13:19:46,1.hta (Inbox),powershell -Command (inline),powershell→8090,yes,yes,yes,yes,yes,,,7
+6,13:20:19,1.hta (Inbox),powershell -Command (inline),powershell→8090,yes,yes,yes,yes,yes,,,7
+7,13:22:11,1.hta (Inbox),powershell -Command (inline),powershell→8090,yes,yes,yes,yes,yes,,,7
+8,13:22:48,1.hta (Inbox),powershell -Command (inline),powershell→8090,yes,yes,yes,yes,yes,,,7
+9,13:28:43,1.hta (Inbox),powershell -Command (inline),powershell→8090,yes,yes,yes,yes,yes,,,11
+10,13:42:59,1.hta (Emma),powershell -Command (inline),powershell→8090,yes,,yes,yes,yes,,,10
+11,13:47:02,1.hta (Emma),powershell -Command (inline),powershell→8090,yes,,yes,yes,yes,,,9
+12,13:51:05,1.hta (Emma),powershell -Command (inline),powershell→8090,yes,,yes,yes,yes,,,9
+13,13:52:44,1.hta (Emma),powershell -Command (inline),powershell→8090,yes,,yes,yes,yes,,,9
+14,13:55:15,1.hta (Emma),powershell -Command (inline),powershell→8090,yes,,yes,yes,yes,yes,,5
+15,13:57:27,1.hta (Emma),nothing recorded,none,yes,,,,,,,5
+16,13:58:06,1.hta (Emma),nothing recorded,none,yes,,,,,,,5
+17,14:01:14,1.hta (Emma),powershell -File _hta_ps.ps1,none,yes,,yes,,,,,8
+18,14:01:46,1.hta (Emma),powershell -File _hta_ps.ps1,none,yes,,yes,,,,,8
+19,14:04:17,1.hta (Emma),powershell -File _hta_ps.ps1,none,yes,,yes,,,,,8
+20,14:10:02,2.hta (Emma),nothing recorded,none,yes,,,,,,,4
+21,14:11:26,2.hta (Emma),powershell -File _hta_ps.ps1,none,yes,,yes,,,,,8
+22,14:14:36,2.hta (Emma),"powershell -File _hta_ps.ps1, policy bypass",none,yes,,yes,,,,,6
+23,14:30:39,2.hta (Emma),nothing recorded,none,yes,,,,,,,3
+24,14:30:49,2.hta (Emma),nothing recorded,none,yes,,,,,,,3
+25,14:31:00,2.hta (Emma),nothing recorded,none,yes,,,,,,,3
+26,14:31:24,2 - Copy.hta (Emma),nothing recorded,none,yes,,,,,,,4
+27,14:34:07,2.hta (Emma),"powershell -File _sta.ps1, policy bypass",none,yes,,yes,,,,,8
+28,14:38:21,2.hta (Emma),"powershell -File _sta.ps1, policy bypass",none,yes,,yes,,,,,6
+29,14:39:43,2.hta (Emma),"powershell -File _sta.ps1, policy bypass",none,yes,,yes,,,,,6
+30,14:44:03,2.hta (Emma),"powershell -File _sta.ps1, policy bypass",mshta→8090,yes,,yes,,,yes,,14
+31,14:46:09,2.hta (Emma),"powershell -File _sta.ps1, policy bypass",none,yes,,yes,,,yes,,6
+32,14:49:24,2.hta (Emma),"powershell -File _sta.ps1, policy bypass",none,yes,,yes,,,yes,,6
+33,15:03:57,2.hta (Emma),fondue.exe (NetFx3 prompt),mshta→8090,yes,,,,,,,9
+34,15:09:54,2 - Copy.hta (Emma),nothing recorded,mshta→8090,yes,,,,,,,11
+35,15:10:58,2.hta (Emma),nothing recorded,mshta→8090,yes,,,,,,yes,9
+36,15:12:39,2 - Copy.hta (Emma),"powershell -File _sta.ps1, policy bypass","mshta→8090, powershell→4444",yes,,yes,,,yes,,12
+37,15:20:13,1.hta (Emma),nothing recorded,mshta→8090,,,,,,,,5
+38,15:22:38,1.hta (Emma),nothing recorded,mshta→8090,yes,,,,,,,11
+39,15:28:54,1.hta (Emma),cscript _sta.js,mshta→8090,yes,,,,,,,7

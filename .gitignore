@@ -1,0 +1,7 @@
+.env
+*.key
+*.gguf
+*.hta
+setup/skills/
+node_modules/
+.DS_Store

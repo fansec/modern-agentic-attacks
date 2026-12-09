@@ -1,0 +1,7 @@
+Rule,"Rule ID, version",Matched on,Why
+Script Execution via Microsoft HTML Application,"f0630213-c4c4-4898-9514-746395eb9962, 1.0.38",the start of mshta.exe,Openings 1 to 3: an .hta under a \Users\…\Downloads\ folder. The 2.txt run: mshta.exe with an argument that holds neither .hta nor .htm
+Process Creation from an Unusual WMI Client,"2cbb7988-4fea-4242-a0c0-25f4dd068946, 1.0.13",mshta.exe calling IWbemServices::ExecMethod,The call is Win32_Process::Create and mshta.exe is not on the rule's list of accepted callers
+Execution via a Suspicious WMI Client,"b0a0d293-f85e-4994-97e6-95541c0bc181, 1.0.33",the start of powershell.exe,"Its parent is WmiPrvSE.exe and the Elastic endpoint sensor names mshta.exe as the process that asked for it (the ""effective parent"")"
+Suspicious Execution via Windows Management Instrumentation,"7e554c18-6435-41ce-b57b-d0ac3b73817f, 1.0.52",the start of powershell.exe,"PowerShell under WmiPrvSE.exe, not as SYSTEM, with a command line over 200 characters. The many + and $ in it also meet the rule's obfuscation patterns"
+Suspicious PowerShell Base64 Decoding,"08fa5da1-81af-413d-a960-f7e489c75cfb, 1.0.15",the script text handed to AMSI,It holds FromBase64String together with IEX 
+Potential Obfuscated PowerShell Script,"f4db84b1-13d8-432d-999a-54a09784e62b, 1.0.6",the script text handed to AMSI,It holds strings built from several quoted pieces joined with +

@@ -1,0 +1,17 @@
+Rule,Kind,Severity,Alerts,Openings
+Script Execution via Microsoft HTML Application,detection rule,high,116,39
+Malicious Behavior Detection Alert: Script Execution via Microsoft HTML Application,Elastic behaviour rule,critical,38,38
+Suspicious Microsoft HTML Application Child Process,detection rule,high,60,26
+Malicious Behavior Detection Alert: Suspicious Windows Script Interpreter Child Process,Elastic behaviour rule,critical,22,22
+Command and Scripting Interpreter via Windows Scripts,detection rule,high,27,18
+Malicious Behavior Detection Alert: Suspicious PowerShell Execution,Elastic behaviour rule,critical,10,10
+Malicious Behavior Detection Alert: Suspicious PowerShell Execution via Windows Scripts,Elastic behaviour rule,critical,10,10
+Execution from Unusual Directory - Command Line,detection rule,medium,18,9
+Malicious Behavior Detection Alert: Execution from Unusual Directory,Elastic behaviour rule,critical,9,9
+Mshta Making Network Connections,detection rule,medium,43,8
+Custom - HTML Application Started From a User Folder,own rule,high,5,"5, and 33 more suppressed into those"
+Custom - Script Host Starts a System Tool,own rule,high,5,5
+Malicious Behavior Detection Alert: Potential Reverse Shell via Powershell,Elastic behaviour rule,critical,5,5
+Execution of a Downloaded Windows Script,detection rule,medium,6,2
+Elastic Alert Followed by Telemetry Loss,detection rule,high,4,2
+Malicious Behavior Detection Alert: .NET COM object created in non-standard Windows Script Interpreter,Elastic behaviour rule,critical,1,1

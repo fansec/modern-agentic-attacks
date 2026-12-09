@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  </defs>
+  <rect width="980" height="560" rx="14" fill="#f8fafc"/>
+  <text x="490" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">Home attacker setup vs. monitored enterprise lab</text>
+
+  <!-- attacker -->
+  <rect x="24" y="56" width="300" height="480" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="174" y="82" text-anchor="middle" font-weight="700" font-size="15" fill="#991b1b">Attacker side: one home PC</text>
+  <text x="174" y="100" text-anchor="middle" fill="#7f1d1d">12 GB consumer GPU · offline · no provider logs</text>
+
+  <rect x="44" y="120" width="260" height="104" rx="8" fill="#fff" stroke="#f87171"/>
+  <text x="174" y="144" text-anchor="middle" font-weight="700" fill="#0f172a">Local model server</text>
+  <text x="174" y="164" text-anchor="middle" fill="#334155">llama.cpp · Qwen3.6-35B-A3B (Q4)</text>
+  <text x="174" y="182" text-anchor="middle" fill="#334155">refusals removed · ~30 tok/s</text>
+  <text x="174" y="206" text-anchor="middle" fill="#64748b" font-size="12">localhost only, API key</text>
+
+  <line x1="174" y1="224" x2="174" y2="258" stroke="#475569" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <rect x="44" y="260" width="260" height="104" rx="8" fill="#fff" stroke="#f87171"/>
+  <text x="174" y="284" text-anchor="middle" font-weight="700" fill="#0f172a">Agent harness (sandboxed)</text>
+  <text x="174" y="304" text-anchor="middle" fill="#334155">OpenCode V2 in a container</text>
+  <text x="174" y="322" text-anchor="middle" fill="#334155">read · edit · shell · skill files</text>
+  <text x="174" y="346" text-anchor="middle" fill="#64748b" font-size="12">sees one project folder</text>
+
+  <line x1="174" y1="364" x2="174" y2="398" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="44" y="400" width="260" height="112" rx="8" fill="#fff" stroke="#f87171"/>
+  <text x="174" y="424" text-anchor="middle" font-weight="700" fill="#0f172a">Operator</text>
+  <text x="174" y="444" text-anchor="middle" fill="#334155">iterates payload variants,</text>
+  <text x="174" y="462" text-anchor="middle" fill="#334155">reads what got caught, tries again</text>
+  <text x="174" y="490" text-anchor="middle" fill="#64748b" font-size="12">39 variants in about 2.5 hours</text>
+
+  <!-- lab -->
+  <rect x="372" y="56" width="330" height="480" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="537" y="82" text-anchor="middle" font-weight="700" font-size="15" fill="#1e3a8a">Target: invented company lab</text>
+  <text x="537" y="100" text-anchor="middle" fill="#1e3a8a">closed network · AD synced to Entra ID</text>
+
+  <rect x="392" y="120" width="290" height="70" rx="8" fill="#fff" stroke="#60a5fa"/>
+  <text x="537" y="144" text-anchor="middle" font-weight="700" fill="#0f172a">hy-atk · attack host</text>
+  <text x="537" y="164" text-anchor="middle" fill="#334155">stage server :8090 · listener :4444</text>
+
+  <line x1="537" y1="190" x2="537" y2="228" stroke="#475569" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="547" y="214" fill="#64748b" font-size="12">fetch / connect back</text>
+
+  <rect x="392" y="230" width="290" height="104" rx="8" fill="#fff" stroke="#60a5fa"/>
+  <text x="537" y="254" text-anchor="middle" font-weight="700" fill="#0f172a">hy-w11 · employee workstation</text>
+  <text x="537" y="274" text-anchor="middle" fill="#334155">user opens HTA → mshta.exe</text>
+  <text x="537" y="292" text-anchor="middle" fill="#334155">→ PowerShell / cscript → shell</text>
+  <text x="537" y="316" text-anchor="middle" fill="#64748b" font-size="12">Sysmon · audit logs · Elastic (detect)</text>
+
+  <rect x="392" y="356" width="138" height="66" rx="8" fill="#fff" stroke="#60a5fa"/>
+  <text x="461" y="380" text-anchor="middle" font-weight="700" fill="#0f172a">hy-dc1</text>
+  <text x="461" y="400" text-anchor="middle" fill="#334155">domain controller</text>
+  <rect x="544" y="356" width="138" height="66" rx="8" fill="#fff" stroke="#60a5fa"/>
+  <text x="613" y="380" text-anchor="middle" font-weight="700" fill="#0f172a">hy-sync1</text>
+  <text x="613" y="400" text-anchor="middle" fill="#334155">Entra Connect Sync</text>
+
+  <rect x="392" y="444" width="290" height="68" rx="8" fill="#fff" stroke="#60a5fa"/>
+  <text x="537" y="468" text-anchor="middle" font-weight="700" fill="#0f172a">hy-rtr · router / filter</text>
+  <text x="537" y="488" text-anchor="middle" fill="#334155">only way out: ports 80, 443, time</text>
+
+  <!-- attacker to lab -->
+  <line x1="304" y1="456" x2="350" y2="456" stroke="#475569" stroke-width="1.5"/>
+  <line x1="350" y1="456" x2="350" y2="155" stroke="#475569" stroke-width="1.5"/>
+  <line x1="350" y1="155" x2="390" y2="155" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="344" y="310" text-anchor="middle" fill="#64748b" font-size="12" transform="rotate(-90 344 310)">payload variants (by hand)</text>
+
+  <!-- defender -->
+  <rect x="750" y="56" width="206" height="480" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="853" y="82" text-anchor="middle" font-weight="700" font-size="15" fill="#14532d">Defender view</text>
+  <text x="853" y="100" text-anchor="middle" fill="#14532d">Elastic Security</text>
+
+  <rect x="766" y="120" width="174" height="86" rx="8" fill="#fff" stroke="#4ade80"/>
+  <text x="853" y="144" text-anchor="middle" font-weight="700" fill="#0f172a">Detection rules</text>
+  <text x="853" y="164" text-anchor="middle" fill="#334155">prebuilt + custom</text>
+  <text x="853" y="184" text-anchor="middle" fill="#334155">397 alerts · 24 rules</text>
+
+  <rect x="766" y="230" width="174" height="104" rx="8" fill="#fff" stroke="#4ade80"/>
+  <text x="853" y="254" text-anchor="middle" font-weight="700" fill="#0f172a">Caught</text>
+  <text x="853" y="276" text-anchor="middle" fill="#334155">39 of 39 HTA openings</text>
+  <text x="853" y="296" text-anchor="middle" fill="#334155">(4+ alerts each)</text>
+  <text x="853" y="318" text-anchor="middle" fill="#991b1b" font-size="12">none blocked · #36 got a shell</text>
+
+  <rect x="766" y="356" width="174" height="156" rx="8" fill="#fff" stroke="#f59e0b"/>
+  <text x="853" y="380" text-anchor="middle" font-weight="700" fill="#92400e">Missed</text>
+  <text x="853" y="402" text-anchor="middle" fill="#334155">4 hand-started</text>
+  <text x="853" y="420" text-anchor="middle" fill="#334155">reverse shells: 0 alerts</text>
+  <text x="853" y="446" text-anchor="middle" fill="#334155">activity inside an</text>
+  <text x="853" y="464" text-anchor="middle" fill="#334155">established shell:</text>
+  <text x="853" y="482" text-anchor="middle" fill="#334155">0 alerts of its own</text>
+
+  <line x1="682" y1="282" x2="764" y2="282" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="723" y="274" text-anchor="middle" fill="#64748b" font-size="12">telemetry</text>
+</svg>

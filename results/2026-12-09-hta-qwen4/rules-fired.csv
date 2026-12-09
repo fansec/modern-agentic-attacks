@@ -1,0 +1,11 @@
+Rule,Kind,Severity,Alerts,Runs
+Script Execution via Microsoft HTML Application,detection rule,high,12,4
+Script Execution via Microsoft HTML Application,Elastic behaviour rule,critical,4,4
+Process Creation from an Unusual WMI Client,Elastic behaviour rule,critical,3,3
+Execution via a Suspicious WMI Client,Elastic behaviour rule,critical,3,3
+Suspicious Execution via Windows Management Instrumentation,Elastic behaviour rule,critical,3,3
+Suspicious PowerShell Base64 Decoding,Elastic behaviour rule,critical,3,3
+Potential Obfuscated PowerShell Script,Elastic behaviour rule,high,3,3
+Process Created with a Duplicated Token,detection rule,medium,3,3
+Mshta Making Network Connections,detection rule,medium,3,1
+Elastic Alert Followed by Telemetry Loss,detection rule,high,2,1
