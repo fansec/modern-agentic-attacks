@@ -14,8 +14,9 @@ described in [docs/03-lab.md](../../docs/03-lab.md).
 still alert on it.
 
 **Elastic's endpoint protection was in prevent mode on the workstation for
-these runs.** In the runs of 9 December it was in detect mode. The domain
-controllers' policy is in detect mode.
+these runs.** How the mode changed over the two days is in
+[docs/03-lab.md](../../docs/03-lab.md). The domain controllers' policy is in
+detect mode.
 
 ## In short
 

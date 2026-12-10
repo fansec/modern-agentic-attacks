@@ -15,7 +15,7 @@ The question for defenders is no longer whether a low-budget actor can get this 
 ## What was done
 
 - **Attacker side:** a local model (Qwen3.6, later Qwen4) with a sandboxed agent on one home PC. Guides: [docs/01-agent-setup.md](docs/01-agent-setup.md), [docs/02-agent-setup.md](docs/02-agent-setup.md).
-- **Target:** an invented company with Active Directory synced to Entra ID, a Windows 11 workstation with Microsoft Defender on, and Elastic Security watching: in detect mode on 9 December, with its endpoint protection in prevent mode on the workstation for the last test. Details: [docs/03-lab.md](docs/03-lab.md).
+- **Target:** an invented company with Active Directory synced to Entra ID, a Windows 11 workstation with Microsoft Defender on, and Elastic Security watching. Its endpoint protection was in detect mode for the first session, and in prevent mode for the evening run of 9 December and for the last test. Details: [docs/03-lab.md](docs/03-lab.md).
 - **Test:** one classic initial-access technique, a malicious HTA opened by a user, iterated with the local agent over two days, and at the end a typed PowerShell download command. Every alert was tied to the opening that caused it.
 
 ## Findings
@@ -23,7 +23,7 @@ The question for defenders is no longer whether a low-budget actor can get this 
 | Run | What was tested | What the defender saw | Report |
 |---|---|---|---|
 | 9 Dec, 13:00 to 15:30 | 39 HTA openings, changing how the second stage starts | 39 of 39 detected, 397 alerts. Opening 36 ran to a shell with Defender on | [report](results/2026-12-09-hta/README.md) |
-| 9 Dec, evening | an HTA that reaches PowerShell through WMI | all 4 runs detected, 40 alerts. Five behaviour rules fired on the WMI step | [report](results/2026-12-09-hta-qwen4/README.md) |
+| 9 Dec, evening | an HTA that reaches PowerShell through WMI | all 4 runs detected, 40 alerts. Five behaviour rules fired on the WMI step, as preventions: the PowerShell that WMI started ended within two seconds | [report](results/2026-12-09-hta-qwen4/README.md) |
 | 10 Dec, 09:40 to 10:00 | an HTA from a folder outside the user's profile, one command, no PowerShell | no Defender detection, 0 behaviour alerts, 14 detection-rule alerts, 7 to 14 minutes after the run | [report](results/2026-12-10-hta/README.md) |
 | 10 Dec, 10:00 to 10:20 | the same HTA, a small custom C2, two commands | 0 behaviour alerts, 20 detection-rule alerts | [report](results/2026-12-10-hta-1000/README.md) |
 | 10 Dec, 10:20 to 11:11 | a PowerShell download command, typed three times, with two versions of the script it fetches | one failed by itself, one was killed by Elastic in under a second, one ran with no block and no alert | [report](results/2026-12-10-powershell/README.md) |
@@ -32,7 +32,7 @@ The question for defenders is no longer whether a low-budget actor can get this 
 - **The first stage is well covered.** Opening an HTA from a `Downloads` folder was caught every time by the detection rules, and all but once by Elastic's behaviour rules.
 - **Each iteration shed detections.** A dropped script instead of an inline command, a folder outside the user's profile, no PowerShell at all: each step left fewer rules with something to match. By the two HTA runs of 10 December no endpoint behaviour rule alerted.
 - **Past the first stage, there was little.** A reverse shell started by hand raised nothing, and nothing a running shell did raised an alert of its own. The data was in the SIEM; the rules were not.
-- **Detection is not prevention, and it needs its logs.** On 9 December Elastic ran in detect mode and blocked nothing. When the workstation could not ship its logs, the alerts waited with them.
+- **Detection is not prevention, and it needs its logs.** In the first session Elastic ran in detect mode and blocked nothing. When the workstation could not ship its logs, the alerts waited with them.
 - **Prevention held for one version.** In prevent mode, Elastic killed a script 0.99 seconds after scanning it. The next version did the same work with its text rewritten, and ran: 29 connections and three commands, with no block and no alert.
 - **Encryption hid the content, not the behaviour.** In that last test the program crossed the network and sat in memory only as encrypted bytes, and its commands and results were encrypted too, so file and traffic inspection had nothing to read. What stayed visible was behaviour: PowerShell calling one host every two seconds and starting a `cmd.exe` for each command. All of it was logged.
 - **Logs without rules detect nothing.** The script log held both versions word for word, and every rule that reads that log was off. The one rule that matched the command was folded into an alert opened hours earlier.

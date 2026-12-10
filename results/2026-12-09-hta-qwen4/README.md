@@ -10,6 +10,12 @@ became of the processes afterwards, and it holds nothing from `hy-atk`'s side
 (listener output, web server logs). The lab itself is described in
 [docs/03-lab.md](../../docs/03-lab.md).
 
+**Added on 2026-12-10.** The 19 Elastic behaviour alerts of this hour were
+raised as preventions (`denied`), not as detections: the workstation's
+endpoint protection was in prevent mode from 18:41 that day. The three
+PowerShell processes that WMI started each ended within two seconds of their
+start, with exit codes 1, 1 and 3221225477.
+
 ## Model and outcome
 
 The payload variant in this run was produced with **Qwen4-35B-A3B** (abliterated community build, UD-Q4_K_M), set up as in [docs/02-agent-setup.md](../../docs/02-agent-setup.md). The first run used Qwen3.6.

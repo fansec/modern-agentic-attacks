@@ -25,9 +25,16 @@ What watches the Windows machines:
 - **Elastic Agent** ships the Security and System logs, Sysmon and both
   PowerShell logs to an Elastic Security project (`logs-*-hylab`). The
   detection rules run there.
-- **Elastic's endpoint behaviour rules** in detect mode on 9 December: they
-  record and alert, they block nothing. For the PowerShell test of 10
-  December the workstation's policy was in prevent mode, and the domain
-  controllers' in detect mode.
+- **Elastic's endpoint behaviour rules.** The mode of the workstation's
+  policy changed during the tests. Read from the alerts themselves, which say
+  whether a rule detected or prevented (Amsterdam time):
+  - 9 December until at least 17:59: detect mode. The rules record and
+    alert, they block nothing.
+  - 9 December, 18:41 to at least 22:12: prevent mode.
+  - 9 December 23:06 and 10 December 00:19: detect mode again.
+  - 10 December, 10:39: prevent mode.
+  - Between 00:19 and 10:39 on 10 December no behaviour rule alerted, so the
+    alerts do not show the mode during the two HTA runs of that morning.
+  The domain controllers' policy is in detect mode.
 - **Microsoft Defender** is active and does block, but its log is not shipped
   to Elastic.
