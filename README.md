@@ -23,6 +23,7 @@ The question for defenders is no longer whether a low-budget actor can get this 
 4. **The chain ran to a shell with Defender on.** The early variants died before their second stage ran. Variant 36 ran end to end on a workstation with Microsoft Defender active and blocking: `mshta.exe` started PowerShell, and PowerShell held a reverse shell to the attack host for seven minutes.
 5. **Recorded the defender's view**: every alert, tied to the opening that caused it. Report: [results/2026-12-09-hta/](results/2026-12-09-hta/README.md).
 6. **Repeated the exercise with Qwen4** that evening (20:00 to 21:00): a new variant that reaches PowerShell through WMI. Report: [results/2026-12-09-hta-qwen4/](results/2026-12-09-hta-qwen4/README.md).
+7. **Ran one more opening the next morning** (10 December, 09:40 to 10:00): an HTA from a folder outside the user's profile, with one `cmd.exe` child and no PowerShell. Report: [results/2026-12-10-hta/](results/2026-12-10-hta/README.md).
 
 ## Findings
 
@@ -69,6 +70,22 @@ The question for defenders is no longer whether a low-budget actor can get this 
 
 **A chain ran to a shell with Defender on that evening too, and Elastic holds it.** At 17:59 `mshta.exe` started PowerShell, and that PowerShell stayed connected to the listener on the attack host for 41 minutes (17:59:38 to 18:41:09). That opening is before the window of the report, so it is described there in a section of its own and its alerts are not in the tables. For the three WMI openings at 20:36, Elastic shows the WMI-started PowerShell running and one fetch from the stage server, and no connection back to the listener.
 
+### Run of 10 December (09:40 to 10:00)
+
+| | |
+|---|---|
+| Runs | 1 HTA opening, from `C:\hylab\`, with one `cmd.exe` child and no PowerShell |
+| Microsoft Defender | **no detection logged** |
+| Elastic behaviour rules | **0 alerts** |
+| Detection rules | 3 rules, 14 alerts (5 high, 9 medium) |
+| From the run to its alerts | 7 to 14 minutes |
+
+**The folder decided two rules.** Earlier openings from a `Downloads` folder met both "HTA was executed" rules on the start of `mshta.exe`. From `C:\hylab\` neither had anything to match.
+
+**The child process is what was caught.** Both high alerts are on the one `cmd.exe /c dir`. Without that child, only the medium "Mshta Making Network Connections" would have alerted.
+
+**The alerts came late because the logs did.** The domain controller that the workstation uses for DNS was off during the run. The logs stayed on the workstation until it was back, and the detection rules had nothing to read until then.
+
 ## What defenders can take from this
 
 - Count on attackers testing against your stack repeatedly and cheaply. A rule that only matches the textbook form of a technique will be iterated around within an afternoon.
@@ -78,9 +95,9 @@ The question for defenders is no longer whether a low-budget actor can get this 
 
 ## Limits
 
-- One lab, one technique, one day. This is a signal, not a benchmark.
+- One lab, one technique, two days. This is a signal, not a benchmark.
 - The detection report covers what Elastic logged. That the final chain worked comes from the operator's side (the listener on the attack host) and from the connection and process events Elastic recorded for opening 36.
-- Microsoft Defender was active and blocking on the workstation, but its log was not shipped, so its verdicts are not in the results. Which earlier variants it stopped is not recorded.
+- Microsoft Defender was active and blocking on the workstation, but its log was not shipped, so its verdicts are not in the results of 9 December. Which earlier variants it stopped is not recorded. For the run of 10 December its log was read on the workstation itself.
 - The first run used Qwen3.6 and the evening run Qwen4. They tested different variants, so they do not compare the two models.
 - Variants were steered by a human operator. This was not a fully autonomous attack.
 
@@ -98,7 +115,8 @@ The question for defenders is no longer whether a low-budget actor can get this 
 ├── setup/                     # Dockerfile, agent configs, run scripts
 └── results/
     ├── 2026-12-09-hta/        # first run (Qwen3.6), 13:00 to 15:30: report + CSVs
-    └── 2026-12-09-hta-qwen4/  # Qwen4 run, 20:00 to 21:00: report + CSVs
+    ├── 2026-12-09-hta-qwen4/  # Qwen4 run, 20:00 to 21:00: report + CSVs
+    └── 2026-12-10-hta/        # next morning, 09:40 to 10:00: report + CSVs
 ```
 
 ## Responsible use

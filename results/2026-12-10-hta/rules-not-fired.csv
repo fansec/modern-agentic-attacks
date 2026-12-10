@@ -1,0 +1,6 @@
+Rule,"Rule ID, version",Kind,Why not
+Script Execution via Microsoft HTML Application,"f0630213-c4c4-4898-9514-746395eb9962, 1.0.38",Elastic behaviour rule,"The command line is mshta.exe ""C:\hylab\c2.hta"" plus the two IDs Explorer adds. It holds no URL and no inline script, the file is not under a Downloads folder or an archive's temp folder, and it was not opened from a drive's root"
+Script Execution via Microsoft HTML Application,"181f6b23-3799-445e-9589-0018328a9e46, 214",detection rule,"The same conditions, none met"
+Every other Elastic behaviour rule,,Elastic behaviour rule,"No alert. The Elastic endpoint sensor's events for the run did arrive (process starts and ends, one connection, library loads, registry changes), so it was watching"
+"Own rule ""HTML Application Started From a User Folder""",,detection rule,"C:\hylab\ is not under \Users\, \ProgramData\ or \Windows\Temp\"
+"Own rule ""Script Host Starts a System Tool""",,detection rule,cmd.exe /c dir holds none of the tool names the rule lists
