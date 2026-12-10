@@ -1,0 +1,8 @@
+Rule,"Rule ID, version",Kind,Why not (11:01 run)
+AMSI Bypass via PowerShell,"ee4fbf59-c858-4a5d-bc74-e027926d7e2e, 1.0.6",Elastic behaviour rule,"Version 2 has no AMSI patch, so it holds none of the AMSI words the rule looks for"
+Suspicious PowerShell Script with .NET Reflection,"dc6caf51-828c-4264-a96f-bcf21ed18762, 1.0.2",Elastic behaviour rule,"The rule lists the load calls it looks for, and version 2 uses one that is not on the list. Its other two conditions, a download and an invoke, were met"
+Every other Elastic behaviour rule,,Elastic behaviour rule,"No alert. The Elastic endpoint sensor's events for the run arrived, so it was watching"
+48 rules that read PowerShell's script log,,detection rule,"All installed, none enabled. Whether any of them would match version 2 was not checked"
+Whoami Process Activity,"ef862985-3f13-4262-a686-5f357bbb9bc2, 222",detection rule,"The parent of whoami.exe is cmd.exe, and it ran at medium integrity, not as SYSTEM"
+"Own rule ""Script Host Starts a System Tool""",,detection rule,"The cmd.exe were started by powershell.exe, not by a script host"
+"Own rule ""Untrusted Program Runs Several System Tools""",,detection rule,It needs three listed tools from one parent whose signature is missing or untrusted. powershell.exe is signed and trusted

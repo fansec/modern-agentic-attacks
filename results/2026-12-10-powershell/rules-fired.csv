@@ -1,0 +1,4 @@
+Rule,"Rule ID, version",Kind,Severity,Alerts,Run,Action,What it matched
+AMSI Bypass via PowerShell,"ee4fbf59-c858-4a5d-bc74-e027926d7e2e, 1.0.6",Elastic behaviour rule,high (73),1,10:39,killed the process and its children,"the reflection calls and names of the AMSI patch, in the AMSI scan of the stage"
+Suspicious PowerShell Script with .NET Reflection,"dc6caf51-828c-4264-a96f-bcf21ed18762, 1.0.2",Elastic behaviour rule,critical (99),1,10:39,killed the process and its children,"a reflective assembly load together with a download and an invoke, in the AMSI scan of the stage"
+Suspicious Windows Powershell Arguments,"83bf249e-4348-47ba-9741-1202a09556ad, 219",detection rule,medium,0,all three,none: matched but suppressed into an alert open since 09:57:35 (5 hours per host),"WebClient, DownloadString and iex in the command line"

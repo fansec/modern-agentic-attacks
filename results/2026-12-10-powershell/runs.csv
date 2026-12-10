@@ -1,0 +1,4 @@
+#,Time (CET),What was started,What followed,Connections to hy-atk,Blocked,Alerts of its own
+1,10:38:32,"the PowerShell download command, typed",the download ended in an error; the stage never ran,2 to port 8090,no,0
+2,10:39:41,the same command,stage version 1 ran its AMSI patch and downloaded the encrypted program; the process was killed 0.99 seconds after the AMSI scan,3 to port 8090,yes,2
+3,11:01:26,the same command,"stage version 2 loaded the program; cmd /c dir, cmd /c whoami, cmd /c ipconfig; ended with an error after 56 seconds",29 to port 8090 (Sysmon),no,0

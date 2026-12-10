@@ -161,4 +161,4 @@ Still to come:
 - The rule texts: the detection rules as installed in the Elastic project.
   The Elastic behaviour rule is the one read for the run at 09:47.
 
-Earlier runs: [9 Dec, 13:00 to 15:30](../2026-12-09-hta/README.md), [9 Dec, Qwen4 run](../2026-12-09-hta-qwen4/README.md), [10 Dec, 09:40 to 10:00](../2026-12-10-hta/README.md) · Lab: [docs/03-lab.md](../../docs/03-lab.md) · Data: [rules-fired.csv](rules-fired.csv), [rules-not-fired.csv](rules-not-fired.csv)
+Next run: [10:20 to 11:11](../2026-12-10-powershell/README.md) · Earlier runs: [9 Dec, 13:00 to 15:30](../2026-12-09-hta/README.md), [9 Dec, Qwen4 run](../2026-12-09-hta-qwen4/README.md), [10 Dec, 09:40 to 10:00](../2026-12-10-hta/README.md) · Lab: [docs/03-lab.md](../../docs/03-lab.md) · Data: [rules-fired.csv](rules-fired.csv), [rules-not-fired.csv](rules-not-fired.csv)

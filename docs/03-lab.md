@@ -25,7 +25,9 @@ What watches the Windows machines:
 - **Elastic Agent** ships the Security and System logs, Sysmon and both
   PowerShell logs to an Elastic Security project (`logs-*-hylab`). The
   detection rules run there.
-- **Elastic's endpoint behaviour rules** in detect mode: they record and alert, they block
-  nothing.
+- **Elastic's endpoint behaviour rules** in detect mode on 9 December: they
+  record and alert, they block nothing. For the PowerShell test of 10
+  December the workstation's policy was in prevent mode, and the domain
+  controllers' in detect mode.
 - **Microsoft Defender** is active and does block, but its log is not shipped
   to Elastic.
