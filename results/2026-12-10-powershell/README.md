@@ -94,6 +94,30 @@ described here in outline only; their text is not published.
 
 What the 10:38 run downloaded is not known: its stage was never logged.
 
+## What the encryption changed
+
+In outline, by the operator's description:
+
+- **The program was never readable in transit or on disk.** The attack host
+  served it encrypted with a standard cipher (AES), and the stage decrypted
+  it in memory only. A scan of files or of network traffic had nothing to
+  match.
+- **The commands and their results were encrypted as well.** The traffic
+  showed neither `whoami` nor its answer.
+- **That left two things to read:** the text of the stage, which is what the
+  two Elastic behaviour rules matched at 10:39, and behaviour.
+
+Encryption hides content, not behaviour. What stayed visible for the 11:01
+run, all of it in Elastic:
+
+- The stage's text in PowerShell's script log, with the key in it.
+- A connection from `powershell.exe` to the same host and port every 1.5 to
+  2.2 seconds.
+- A `cmd.exe` child of `powershell.exe` for every command.
+
+Whether the decrypted program was scanned when it was loaded is not in
+Elastic (see "Which rules did not fire on the 11:01 run").
+
 ## Which rules fired
 
 Only on the 10:39 run, and only Elastic behaviour rules:

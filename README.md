@@ -34,6 +34,7 @@ The question for defenders is no longer whether a low-budget actor can get this 
 - **Past the first stage, there was little.** A reverse shell started by hand raised nothing, and nothing a running shell did raised an alert of its own. The data was in the SIEM; the rules were not.
 - **Detection is not prevention, and it needs its logs.** On 9 December Elastic ran in detect mode and blocked nothing. When the workstation could not ship its logs, the alerts waited with them.
 - **Prevention held for one version.** In prevent mode, Elastic killed a script 0.99 seconds after scanning it. The next version did the same work with its text rewritten, and ran: 29 connections and three commands, with no block and no alert.
+- **Encryption hid the content, not the behaviour.** In that last test the program crossed the network and sat in memory only as encrypted bytes, and its commands and results were encrypted too, so file and traffic inspection had nothing to read. What stayed visible was behaviour: PowerShell calling one host every two seconds and starting a `cmd.exe` for each command. All of it was logged.
 - **Logs without rules detect nothing.** The script log held both versions word for word, and every rule that reads that log was off. The one rule that matched the command was folded into an alert opened hours earlier.
 
 ## What defenders can take from this
