@@ -32,9 +32,11 @@ What watches the Windows machines:
     alert, they block nothing.
   - 9 December, 18:41 to at least 22:12: prevent mode.
   - 9 December 23:06 and 10 December 00:19: detect mode again.
-  - 10 December, 10:39: prevent mode.
-  - Between 00:19 and 10:39 on 10 December no behaviour rule alerted, so the
-    alerts do not show the mode during the two HTA runs of that morning.
+  - 10 December, from 10:07:29: prevent mode. That is when the policy was
+    last changed in Fleet. The HTA run at 10:09 and the PowerShell test came
+    after it, and the first prevention under it is at 10:39.
+  - Between 00:19 and 10:07 on 10 December nothing shows the mode, so it is
+    not known for the HTA run at 09:47.
   The domain controllers' policy is in detect mode.
 - **Microsoft Defender** is active and does block, but its log is not shipped
   to Elastic.

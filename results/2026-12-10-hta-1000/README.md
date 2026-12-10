@@ -8,6 +8,10 @@ This page lists which rules fired, and on what, for one opening of an HTA.
 It does not describe the HTA itself, and it holds nothing from `hy-atk`'s
 side. The lab is described in [docs/03-lab.md](../../docs/03-lab.md).
 
+**Added at 11:40.** The workstation's endpoint policy was set to prevent mode
+in Fleet at 10:07:29, 1 minute 50 seconds before this run (see
+[docs/03-lab.md](../../docs/03-lab.md)). Nothing in the run was blocked.
+
 ## In short
 
 - `mshta.exe` was started once on `hy-w11`, by `labadmin`: `C:\hylab\c2.hta`,
