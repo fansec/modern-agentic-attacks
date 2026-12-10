@@ -1,0 +1,8 @@
+Rule,"Rule ID, version",Kind,Why not
+Script Execution via Microsoft HTML Application,"f0630213-c4c4-4898-9514-746395eb9962, 1.0.38",Elastic behaviour rule,"The command line has the same form as at 09:47: mshta.exe ""C:\hylab\c2.hta"" plus the two IDs Explorer adds. The conditions read for the run at 09:47 apply, and none is met"
+Script Execution via Microsoft HTML Application,"181f6b23-3799-445e-9589-0018328a9e46, 214",detection rule,"No URL or inline script in the command line, the file is not under a Downloads folder or an archive's temp folder, and the command line holds .hta"
+Every other Elastic behaviour rule,,Elastic behaviour rule,"No alert. The Elastic endpoint sensor's events for the run did arrive (process starts and ends, one connection, library loads, registry changes, API calls), so it was watching"
+Whoami Process Activity,"ef862985-3f13-4262-a686-5f357bbb9bc2, 222",detection rule,"The parent of whoami.exe is cmd.exe, which is not on the rule's list of parents, and whoami.exe ran at medium integrity, not as SYSTEM"
+Account Discovery Command via SYSTEM Account,"2856446a-34e6-435b-9fb5-f8f040bfa7ed, 217",detection rule,It needs whoami.exe at System integrity
+"Own rule ""HTML Application Started From a User Folder""",,detection rule,"C:\hylab\ is not under \Users\, \ProgramData\ or \Windows\Temp\"
+"Own rule ""Untrusted Program Runs Several System Tools""",,detection rule,"It needs three listed tools started by one parent whose signature is missing or untrusted. mshta.exe is signed and trusted, and only one of its children (cmd.exe /c whoami) is on the list"

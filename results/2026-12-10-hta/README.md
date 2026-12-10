@@ -117,4 +117,4 @@ itself at 09:49.
   the Elastic behaviour rule from Elastic's published `protections-artifacts`
   repository, at the ID and version seen on earlier alerts.
 
-Earlier runs: [9 Dec, 13:00 to 15:30](../2026-12-09-hta/README.md), [9 Dec, Qwen4 run](../2026-12-09-hta-qwen4/README.md) · Lab: [docs/03-lab.md](../../docs/03-lab.md) · Data: [rules-fired.csv](rules-fired.csv), [rules-not-fired.csv](rules-not-fired.csv)
+Next run: [10:00 to 10:20](../2026-12-10-hta-1000/README.md) · Earlier runs: [9 Dec, 13:00 to 15:30](../2026-12-09-hta/README.md), [9 Dec, Qwen4 run](../2026-12-09-hta-qwen4/README.md) · Lab: [docs/03-lab.md](../../docs/03-lab.md) · Data: [rules-fired.csv](rules-fired.csv), [rules-not-fired.csv](rules-not-fired.csv)

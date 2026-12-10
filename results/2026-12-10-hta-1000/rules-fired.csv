@@ -1,0 +1,5 @@
+Rule,"Rule ID, version",Kind,Severity,Alerts,Raised,Fired on,Why
+Suspicious Microsoft HTML Application Child Process,"48e60a73-08e8-42aa-8f51-4ed92c64dbea, 8",detection rule,high,6,10:10:46,both cmd.exe starts,"Their parent is mshta.exe, and cmd.exe is on the rule's list of child processes"
+Command and Scripting Interpreter via Windows Scripts,"2d62889e-e758-4c5e-b57e-c735914ee32a, 213",detection rule,high,4,"10:09:38 (dir), 10:14:38 (whoami)",both cmd.exe starts,"cmd.exe with a command line, started by mshta.exe"
+Script Host Starts a System Tool,"own rule, 1",own rule,high,1,10:14:35,cmd.exe /c whoami,A cmd.exe started by mshta.exe with whoami in its command line
+Mshta Making Network Connections,"c2d90150-0133-451c-a783-533e736c12d7, 215",detection rule,medium,9,10:11:28,mshta.exe 10616,A start event of mshta.exe followed within 10 minutes by a network event of the same process

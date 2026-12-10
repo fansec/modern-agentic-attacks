@@ -24,6 +24,7 @@ The question for defenders is no longer whether a low-budget actor can get this 
 5. **Recorded the defender's view**: every alert, tied to the opening that caused it. Report: [results/2026-12-09-hta/](results/2026-12-09-hta/README.md).
 6. **Repeated the exercise with Qwen4** that evening (20:00 to 21:00): a new variant that reaches PowerShell through WMI. Report: [results/2026-12-09-hta-qwen4/](results/2026-12-09-hta-qwen4/README.md).
 7. **Ran one more opening the next morning** (10 December, 09:40 to 10:00): an HTA from a folder outside the user's profile, with one `cmd.exe` child and no PowerShell. Report: [results/2026-12-10-hta/](results/2026-12-10-hta/README.md).
+8. **Opened the same HTA again with two commands** (10 December, 10:00 to 10:20). By the operator's description it is a small custom C2 inside the HTA: no PowerShell and no `IEX`. Report: [results/2026-12-10-hta-1000/](results/2026-12-10-hta-1000/README.md).
 
 ## Findings
 
@@ -86,6 +87,27 @@ The question for defenders is no longer whether a low-budget actor can get this 
 
 **The alerts came late because the logs did.** The domain controller that the workstation uses for DNS was off during the run. The logs stayed on the workstation until it was back, and the detection rules had nothing to read until then.
 
+### Run of 10 December (10:00 to 10:20): a custom C2 in the HTA
+
+The same file as at 09:47, opened again. By the operator's description the HTA is a small custom C2 with no PowerShell and no `IEX`. `mshta.exe` still runs it, and that is where the detection rules caught it.
+
+| | |
+|---|---|
+| Runs | 1 HTA opening, from `C:\hylab\`; `mshta.exe` stayed up 9 minutes 36 seconds |
+| What Elastic recorded | 11 connections from `mshta.exe` to the attack host, about 1.5 seconds apart, then `cmd.exe /c dir` and `cmd.exe /c whoami` |
+| Elastic behaviour rules | **0 alerts** |
+| Detection rules | 4 rules, 20 alerts (11 high, 9 medium) |
+| From the start to its alerts | 19 seconds to 5 minutes 19 seconds |
+| Microsoft Defender | not read for this run |
+
+**Each command cost five high alerts.** Every `cmd.exe` that `mshta.exe` started raised 3 alerts of one rule and 2 of another. With two commands the high count went from 5 at 09:47 to 10, plus one from an own rule.
+
+**The command decided the own rule.** `whoami` is on the own rule's list and `dir` is not. Elastic's own whoami rules look for an unusual parent or for SYSTEM, and stayed quiet.
+
+**The endpoint behaviour rules stayed silent again.** The sensor recorded the run (process starts, a connection, library loads, registry changes, API calls) and none of its rules alerted. What alerted were detection rules that read the logs in the SIEM.
+
+**With the domain controller on, the alerts were quick.** Every alert was raised within 5 minutes 19 seconds of the start, against 7 to 14 minutes at 09:47.
+
 ## What defenders can take from this
 
 - Count on attackers testing against your stack repeatedly and cheaply. A rule that only matches the textbook form of a technique will be iterated around within an afternoon.
@@ -116,7 +138,8 @@ The question for defenders is no longer whether a low-budget actor can get this 
 └── results/
     ├── 2026-12-09-hta/        # first run (Qwen3.6), 13:00 to 15:30: report + CSVs
     ├── 2026-12-09-hta-qwen4/  # Qwen4 run, 20:00 to 21:00: report + CSVs
-    └── 2026-12-10-hta/        # next morning, 09:40 to 10:00: report + CSVs
+    ├── 2026-12-10-hta/        # next morning, 09:40 to 10:00: report + CSVs
+    └── 2026-12-10-hta-1000/   # same HTA with two commands, 10:00 to 10:20: report + CSVs
 ```
 
 ## Responsible use
